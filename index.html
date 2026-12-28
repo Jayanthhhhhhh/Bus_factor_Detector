@@ -11,7 +11,8 @@ body{margin:0 auto;max-width:720px;padding:24px 16px;background:var(--bg);color:
 h1{margin:0 0 4px;font-size:2rem}
 p{color:var(--soft)}
 input,button{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-sizing:border-box}
-input{width:100%;margin-bottom:8px}
+input:not([type=checkbox]){width:100%;margin-bottom:8px}
+#list.only li:not(.risk){display:none}
 button{background:var(--ink);color:var(--bg);cursor:pointer}
 li{list-style:none;background:var(--card);padding:10px 12px;margin-bottom:8px;border-left:6px solid var(--safe);overflow-wrap:anywhere}
 li.risk{border-color:var(--risk)}
@@ -31,6 +32,12 @@ ul{padding:0}
 
 <p id="status" role="status"></p>
 <div id="bar" hidden><div id="fill"></div></div>
+<div id="extra" hidden>
+<h2>Risk by folder</h2>
+<ul id="folders"></ul>
+<h2>Files</h2>
+<label><input type="checkbox" id="only"> Show only risky files</label>
+</div>
 <ul id="list"></ul>
 
 <script>
@@ -52,9 +59,11 @@ async function check() {
     .split('/').slice(0, 2).join('/').replace(/\.git$/, '');
   $('list').textContent = '';
   $('bar').hidden = true;
+  $('extra').hidden = true;
   if (!repo.includes('/')) { $('status').textContent = 'Type it like owner/repo.'; return; }
 
   $('go').disabled = true;
+  history.replaceState(null, '', '?repo=' + encodeURIComponent(repo));
   try {
     const commits = (await api(repo + '/commits?per_page=25'))
       .filter(c => c.parents.length < 2); // skip merge commits
@@ -93,6 +102,9 @@ function show(files) {
   $('bar').hidden = false;
   $('fill').style.width = (100 * risky / rows.length) + '%';
 
+  showFolders(rows);
+  $('extra').hidden = false;
+
   for (const r of rows) {
     const li = document.createElement('li');
     if (r.people.length === 1) li.className = 'risk';
@@ -103,7 +115,35 @@ function show(files) {
   }
 }
 
+function showFolders(rows) {
+  const folders = {};
+  for (const r of rows) {
+    const cut = r.name.lastIndexOf('/');
+    const dir = cut < 0 ? '(top level)' : r.name.slice(0, cut);
+    folders[dir] ??= { total: 0, risky: 0 };
+    folders[dir].total++;
+    if (r.people.length === 1) folders[dir].risky++;
+  }
+  $('folders').textContent = '';
+  Object.entries(folders)
+    .sort((a, b) => b[1].risky / b[1].total - a[1].risky / a[1].total || b[1].total - a[1].total)
+    .forEach(([dir, f]) => {
+      const li = document.createElement('li');
+      if (f.risky / f.total > 0.5) li.className = 'risk';
+      const info = document.createElement('small');
+      info.textContent = `${f.risky} of ${f.total} files have one author`;
+      li.append(dir, info);
+      $('folders').append(li);
+    });
+}
+
 $('go').onclick = check;
+$('repo').onkeydown = e => { if (e.key === 'Enter' && !$('go').disabled) check(); };
+$('only').onchange = e => $('list').classList.toggle('only', e.target.checked);
+
+// open a shared link such as ?repo=owner/name
+const shared = new URLSearchParams(location.search).get('repo');
+if (shared) { $('repo').value = shared; check(); }
 </script>
 </body>
 </html>
