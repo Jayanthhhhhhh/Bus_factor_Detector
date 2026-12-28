@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus factor detector</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#14232e;--soft:#5a6b77;--risk:#c62f3b;--safe:#1d7f74;--line:#d5dee4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a22;--card:#182631;--ink:#e8eff3;--soft:#9db0bc;--risk:#ff6b73;--safe:#4fc3b4;--line:#2b3d4a}}
+body{margin:0 auto;max-width:720px;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{margin:0 0 4px;font-size:2rem}
+p{color:var(--soft)}
+input,button{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-sizing:border-box}
+input{width:100%;margin-bottom:8px}
+button{background:var(--ink);color:var(--bg);cursor:pointer}
+li{list-style:none;background:var(--card);padding:10px 12px;margin-bottom:8px;border-left:6px solid var(--safe);overflow-wrap:anywhere}
+li.risk{border-color:var(--risk)}
+li small{display:block;color:var(--soft)}
+ul{padding:0}
+#bar{display:flex;height:14px;background:var(--safe);margin:12px 0}
+#fill{background:var(--risk);width:0}
+</style>
+</head>
+<body>
+<h1>Bus factor detector</h1>
+<p>Which files does only one person know? Checks the last 25 commits of a public GitHub repo.</p>
+
+<input id="repo" placeholder="owner/repo or GitHub link" aria-label="Repository">
+<input id="token" type="password" placeholder="GitHub token (optional, raises the hourly limit)" aria-label="Token">
+<button id="go">Check repo</button>
+
+<p id="status" role="status"></p>
+<div id="bar" hidden><div id="fill"></div></div>
+<ul id="list"></ul>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function api(path) {
+  const token = $('token').value.trim();
+  const res = await fetch('https://api.github.com/repos/' + path,
+    { headers: token ? { Authorization: 'Bearer ' + token } : {} });
+  if (res.status === 404) throw new Error('Repo not found. Is it public?');
+  if (res.status === 403 || res.status === 429) throw new Error('GitHub limit reached. Add a token or try in an hour.');
+  if (!res.ok) throw new Error('GitHub returned error ' + res.status);
+  return res.json();
+}
+
+async function check() {
+  const repo = $('repo').value.trim()
+    .replace(/^https?:\/\/github\.com\//, '')
+    .split('/').slice(0, 2).join('/').replace(/\.git$/, '');
+  $('list').textContent = '';
+  $('bar').hidden = true;
+  if (!repo.includes('/')) { $('status').textContent = 'Type it like owner/repo.'; return; }
+
+  $('go').disabled = true;
+  try {
+    const commits = (await api(repo + '/commits?per_page=25'))
+      .filter(c => c.parents.length < 2); // skip merge commits
+    const files = new Map();
+
+    for (let i = 0; i < commits.length; i++) {
+      $('status').textContent = `Reading commit ${i + 1} of ${commits.length}...`;
+      const c = await api(repo + '/commits/' + commits[i].sha);
+      const who = c.author?.login || c.commit.author.name;
+      for (const f of c.files) {
+        if (!files.has(f.filename)) files.set(f.filename, {});
+        const people = files.get(f.filename);
+        people[who] = (people[who] || 0) + 1;
+      }
+    }
+    show(files);
+  } catch (e) {
+    $('status').textContent = e.message;
+  }
+  $('go').disabled = false;
+}
+
+function show(files) {
+  const rows = [...files].map(([name, people]) => ({
+    name,
+    people: Object.keys(people),
+    changes: Object.values(people).reduce((a, b) => a + b, 0)
+  }));
+  // risky files first, then the most changed
+  rows.sort((a, b) => (a.people.length > 1) - (b.people.length > 1) || b.changes - a.changes);
+
+  const risky = rows.filter(r => r.people.length === 1).length;
+  if (!rows.length) { $('status').textContent = 'No file changes found.'; return; }
+
+  $('status').textContent = `${risky} of ${rows.length} files were touched by only one person.`;
+  $('bar').hidden = false;
+  $('fill').style.width = (100 * risky / rows.length) + '%';
+
+  for (const r of rows) {
+    const li = document.createElement('li');
+    if (r.people.length === 1) li.className = 'risk';
+    const info = document.createElement('small');
+    info.textContent = `${r.changes} change(s) by ${r.people.join(', ')}`;
+    li.append(r.name, info);
+    $('list').append(li);
+  }
+}
+
+$('go').onclick = check;
+</script>
+</body>
+</html>
