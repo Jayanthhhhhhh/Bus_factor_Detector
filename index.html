@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bus factor detector</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef0f3;--card:#fff;--ink:#17202b;--soft:#5b6675;--risk:#d3303f;--safe:#13826f;--line:#d3d8df;--bus:#ffc62b}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12171f;--card:#1c2430;--ink:#eef1f5;--soft:#a2adbb;--risk:#ff6d79;--safe:#45c4ad;--line:#303b4a}}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:760px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
-header{background:#17202b;color:var(--bus);padding:24px 20px;border-radius:16px 16px 0 0;border-bottom:8px solid var(--bus)}
-h1,h2{font-family:'Barlow Condensed',Impact,sans-serif;line-height:1.1}
+body{margin:0 auto;max-width:760px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 'Space Grotesk',system-ui,sans-serif}
+header{background:#17202b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cg fill='none' stroke='%23ffc62b' stroke-opacity='.25' stroke-width='5'%3E%3Cpath d='M0 40h60l40 40h80l30-40h30M0 130h90l30-30h120'/%3E%3C/g%3E%3Cg fill='%23ffc62b' fill-opacity='.45'%3E%3Ccircle cx='60' cy='40' r='8'/%3E%3Ccircle cx='180' cy='80' r='8'/%3E%3Ccircle cx='120' cy='100' r='8'/%3E%3C/g%3E%3C/svg%3E");color:var(--bus);padding:56px 24px;border-radius:16px 16px 0 0;border-bottom:8px solid var(--bus)}
+h1,h2{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:1.1}
 h1{margin:0 0 8px;font-size:clamp(2.2rem,9vw,3.4rem)}
 header p{margin:0;color:#e6e9ee}
 h2{margin:28px 0 12px;font-size:1.6rem}
 .panel{background:var(--card);padding:20px;border-radius:0 0 16px 16px}
 input:not([type=checkbox]){width:100%;margin-bottom:10px;padding:12px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px}
-button{width:100%;padding:12px;font:600 1.05rem Barlow,system-ui,sans-serif;background:var(--bus);color:#17202b;border:0;border-radius:8px;cursor:pointer}
+button{width:100%;padding:12px;font:600 1.05rem 'Space Grotesk',system-ui,sans-serif;background:var(--bus);color:#17202b;border:0;border-radius:8px;cursor:pointer}
 button:hover{filter:brightness(1.08)}
 button:disabled{opacity:.6;cursor:wait}
 input:focus-visible,button:focus-visible{outline:3px solid var(--safe);outline-offset:2px}
@@ -30,12 +30,68 @@ li{list-style:none;background:var(--card);padding:12px 14px;margin-bottom:8px;bo
 li.risk{border-left-color:var(--risk)}
 li small{display:block;color:var(--soft);font-weight:400}
 #list.only li:not(.risk){display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cards div{background:var(--card);padding:16px;border-radius:12px;border-top:6px solid var(--bus)}
+.cards h3{margin:0 0 6px}
+.cards p{margin:0;color:var(--soft)}
+details{background:var(--card);padding:12px 14px;border-radius:10px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;padding:20px 0;border-top:2px solid var(--line);color:var(--soft);text-align:center}
+h1{text-transform:uppercase;letter-spacing:.02em;font-size:clamp(2.8rem,12vw,5rem);text-shadow:4px 4px 0 #000}
+h2{font-size:2.1rem}
+h3{font-family:'Big Shoulders Display',Impact,sans-serif;font-size:1.4rem}
+#repo,#token,#list li{font-family:'JetBrains Mono',monospace;font-size:.92rem}
+#list li small{font-family:'Space Grotesk',system-ui,sans-serif;font-size:.9rem}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cg fill='none' stroke='%23ffc62b' stroke-opacity='.18' stroke-width='5'%3E%3Cpath d='M0 40h60l40 40h80l30-40h30M0 130h90l30-30h120'/%3E%3C/g%3E%3Cg fill='%23ffc62b' fill-opacity='.25'%3E%3Ccircle cx='60' cy='40' r='8'/%3E%3Ccircle cx='180' cy='80' r='8'/%3E%3Ccircle cx='120' cy='100' r='8'/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+#status,h2,.panel~p,footer{text-shadow:none}
+header{animation:drift 14s linear infinite}
+@keyframes drift{to{background-position:240px 0}}
+body{transition:background-color .4s}
+@media(prefers-reduced-motion:reduce){header{animation:none}}
+body,body *{font-family:'Libre Baskerville',Baskerville,'Times New Roman',serif!important}
+h1{font-size:clamp(2.2rem,8vw,3.4rem)}
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;background:#17202b;color:#ffc62b;animation:leave .8s ease-in 2.4s forwards}
+#intro strong{font-size:clamp(3rem,14vw,7rem);animation:rise 1s ease-out both}
+#intro span{color:#eef1f5;font-size:1.3rem;animation:rise 1s ease-out .4s both}
+#intro i{width:220px;height:6px;margin-top:24px;background:#ffc62b;transform-origin:left;animation:fill 2s linear .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes leave{to{transform:translateY(-100%);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+#people{display:flex;flex-wrap:wrap;gap:8px}
+#people button{width:auto;transition:transform .2s}
+#people button:hover{transform:translateY(-3px)}
+#people button[aria-pressed=true]{background:var(--risk);color:#fff}
+#list li{transition:opacity .3s,transform .3s}
+#list li.dim{opacity:.2}
+#list li.hit{transform:translateX(12px)}
+header{background:linear-gradient(#141a45,#4b3a7a 65%,#c4607a);animation:none;padding:40px 0 0;overflow:hidden}
+header h1,header p{padding:0 24px;position:relative}
+.city{display:block;width:100%;height:200px;margin-top:12px}
+.bus{animation:ride 9s linear infinite}
+@keyframes ride{from{transform:translateX(-130px)}to{transform:translateX(800px)}}
+@media(prefers-reduced-motion:reduce){.bus{animation:none;transform:translateX(340px)}}
+@media(min-width:1100px){
+body::before,body::after{content:"";position:fixed;bottom:0;width:calc(50% - 400px);height:85vh;pointer-events:none;opacity:.85}
+body::before{left:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20280%20600%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Crect%20x%3D%270%27%20y%3D%2780%27%20width%3D%2790%27%20height%3D%27520%27%20fill%3D%27%233b3f7a%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27276%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27396%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27456%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27186%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27216%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27276%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27306%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27336%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27366%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27126%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27306%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27366%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27576%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2795%27%20y%3D%27220%27%20width%3D%2785%27%20height%3D%27380%27%20fill%3D%27%234a4e8c%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27236%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27386%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27476%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27506%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27266%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27296%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27326%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27356%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27416%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27506%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27566%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27151%27%20y%3D%27266%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27151%27%20y%3D%27326%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27151%27%20y%3D%27356%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27151%27%20y%3D%27506%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27185%27%20y%3D%27150%27%20width%3D%2795%27%20height%3D%27450%27%20fill%3D%27%233b3f7a%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27196%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27256%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27286%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27406%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27496%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27316%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27346%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27466%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27556%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27286%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27316%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27376%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27556%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27196%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27226%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27406%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27466%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27526%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27556%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2740%27%20y%3D%27300%27%20width%3D%27100%27%20height%3D%27300%27%20fill%3D%27%23262a55%27/%3E%3Crect%20x%3D%2752%27%20y%3D%27376%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2774%27%20y%3D%27316%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2774%27%20y%3D%27346%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2774%27%20y%3D%27376%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2774%27%20y%3D%27496%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2796%27%20y%3D%27406%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27380%27%20width%3D%27110%27%20height%3D%27220%27%20fill%3D%27%23262a55%27/%3E%3Crect%20x%3D%27162%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27206%27%20y%3D%27426%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27206%27%20y%3D%27486%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27206%27%20y%3D%27576%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27228%27%20y%3D%27516%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27228%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3C/svg%3E") center bottom/cover}
+body::after{right:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20280%20600%27%20preserveAspectRatio%3D%27xMidYMax%20slice%27%3E%3Crect%20x%3D%270%27%20y%3D%2780%27%20width%3D%2790%27%20height%3D%27520%27%20fill%3D%27%233b3f7a%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27126%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27156%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2712%27%20y%3D%27366%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2796%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27276%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27306%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27366%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2734%27%20y%3D%27396%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27126%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27156%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27216%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27366%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27396%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27456%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27516%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2756%27%20y%3D%27576%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2795%27%20y%3D%27220%27%20width%3D%2785%27%20height%3D%27380%27%20fill%3D%27%234a4e8c%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27446%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27506%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27107%27%20y%3D%27536%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27266%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27296%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27129%27%20y%3D%27566%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27151%27%20y%3D%27296%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27185%27%20y%3D%27150%27%20width%3D%2795%27%20height%3D%27450%27%20fill%3D%27%233b3f7a%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27196%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27197%27%20y%3D%27346%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27226%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27376%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27219%27%20y%3D%27496%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27166%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27196%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27241%27%20y%3D%27466%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27406%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27263%27%20y%3D%27556%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2740%27%20y%3D%27300%27%20width%3D%27100%27%20height%3D%27300%27%20fill%3D%27%23262a55%27/%3E%3Crect%20x%3D%2752%27%20y%3D%27406%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2774%27%20y%3D%27376%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2774%27%20y%3D%27526%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2796%27%20y%3D%27316%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%2796%27%20y%3D%27496%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27118%27%20y%3D%27316%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27118%27%20y%3D%27376%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27118%27%20y%3D%27406%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27118%27%20y%3D%27436%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27150%27%20y%3D%27380%27%20width%3D%27110%27%20height%3D%27220%27%20fill%3D%27%23262a55%27/%3E%3Crect%20x%3D%27162%27%20y%3D%27396%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27162%27%20y%3D%27456%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27162%27%20y%3D%27516%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27162%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27184%27%20y%3D%27516%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27184%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27206%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3Crect%20x%3D%27228%27%20y%3D%27546%27%20width%3D%278%27%20height%3D%2712%27%20fill%3D%27%23ffc62b%27/%3E%3C/svg%3E") center bottom/cover}
+}
+.lit{fill:var(--win,#ffd76a);transition:fill .6s}
+.bus.stop{animation:none;transform:translateX(340px)}
+#sign{fill:#fff;font-size:17px;font-weight:700;paint-order:stroke;stroke:#11131f;stroke-width:5px}
+#sign.danger{fill:#ff8a93}
 </style>
 </head>
 <body>
+<div id="intro" onclick="this.remove()" aria-hidden="true">
+<strong>Welcome</strong>
+<span>to the Bus factor detector</span>
+<i></i>
+</div>
 <header>
 <h1>Bus factor detector</h1>
-<p>Which files does only one person know? Checks the last 25 commits of a GitHub repo.</p>
+<p>Welcome! What happens to your project if one teammate is away? Find the files only one person has worked on, before it becomes a problem.</p>
+<svg class="city" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="331" cy="23" r="1.5" fill="#fff" opacity=".7"/><circle cx="404" cy="10" r="1.5" fill="#fff" opacity=".7"/><circle cx="74" cy="72" r="1.5" fill="#fff" opacity=".7"/><circle cx="96" cy="50" r="1.5" fill="#fff" opacity=".7"/><circle cx="596" cy="11" r="1.5" fill="#fff" opacity=".7"/><circle cx="519" cy="31" r="1.5" fill="#fff" opacity=".7"/><circle cx="38" cy="15" r="1.5" fill="#fff" opacity=".7"/><circle cx="444" cy="57" r="1.5" fill="#fff" opacity=".7"/><circle cx="71" cy="34" r="1.5" fill="#fff" opacity=".7"/><circle cx="92" cy="74" r="1.5" fill="#fff" opacity=".7"/><circle cx="434" cy="11" r="1.5" fill="#fff" opacity=".7"/><circle cx="579" cy="19" r="1.5" fill="#fff" opacity=".7"/><circle cx="228" cy="78" r="1.5" fill="#fff" opacity=".7"/><circle cx="63" cy="77" r="1.5" fill="#fff" opacity=".7"/><circle cx="599" cy="54" r="1.5" fill="#fff" opacity=".7"/><circle cx="50" cy="32" r="1.5" fill="#fff" opacity=".7"/><circle cx="47" cy="75" r="1.5" fill="#fff" opacity=".7"/><circle cx="136" cy="41" r="1.5" fill="#fff" opacity=".7"/><circle cx="429" cy="22" r="1.5" fill="#fff" opacity=".7"/><circle cx="553" cy="19" r="1.5" fill="#fff" opacity=".7"/><circle cx="584" cy="43" r="1.5" fill="#fff" opacity=".7"/><circle cx="573" cy="27" r="1.5" fill="#fff" opacity=".7"/><circle cx="105" cy="78" r="1.5" fill="#fff" opacity=".7"/><circle cx="584" cy="28" r="1.5" fill="#fff" opacity=".7"/><circle cx="381" cy="16" r="1.5" fill="#fff" opacity=".7"/><circle cx="560" cy="12" r="1.5" fill="#fff" opacity=".7"/><circle cx="577" cy="11" r="1.5" fill="#fff" opacity=".7"/><circle cx="633" cy="30" r="1.5" fill="#fff" opacity=".7"/><circle cx="700" cy="45" r="24" fill="#ffe9a8"/><rect x="0" y="57" width="76" height="113" fill="#3b3f7a"/><rect x="80" y="73" width="79" height="97" fill="#3b3f7a"/><rect x="163" y="71" width="65" height="99" fill="#3b3f7a"/><rect x="232" y="41" width="82" height="129" fill="#3b3f7a"/><rect x="318" y="77" width="74" height="93" fill="#3b3f7a"/><rect x="396" y="85" width="64" height="85" fill="#3b3f7a"/><rect x="464" y="56" width="56" height="114" fill="#3b3f7a"/><rect x="524" y="95" width="60" height="75" fill="#3b3f7a"/><rect x="588" y="81" width="81" height="89" fill="#3b3f7a"/><rect x="673" y="69" width="78" height="101" fill="#3b3f7a"/><rect x="755" y="54" width="66" height="116" fill="#3b3f7a"/><rect x="0" y="117" width="73" height="53" fill="#1f2348"/><rect x="9" y="147" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="25" y="147" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="41" y="127" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="77" y="87" width="49" height="83" fill="#1f2348"/><rect x="86" y="157" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="102" y="157" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="130" y="75" width="50" height="95" fill="#1f2348"/><rect x="139" y="85" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="139" y="125" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="155" y="85" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="184" y="79" width="69" height="91" fill="#1f2348"/><rect x="193" y="109" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="193" y="149" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="209" y="89" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="209" y="109" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="209" y="149" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="225" y="89" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="225" y="149" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="257" y="118" width="80" height="52" fill="#1f2348"/><rect x="298" y="128" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="298" y="148" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="314" y="128" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="341" y="104" width="45" height="66" fill="#1f2348"/><rect x="350" y="134" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="350" y="154" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="366" y="114" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="390" y="75" width="65" height="95" fill="#1f2348"/><rect x="399" y="85" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="459" y="95" width="75" height="75" fill="#1f2348"/><rect x="468" y="125" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="484" y="125" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="500" y="105" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="516" y="145" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="538" y="96" width="58" height="74" fill="#1f2348"/><rect x="563" y="146" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="600" y="130" width="64" height="40" fill="#1f2348"/><rect x="609" y="140" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="668" y="82" width="75" height="88" fill="#1f2348"/><rect x="677" y="132" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="709" y="92" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="709" y="132" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="725" y="152" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="747" y="86" width="79" height="84" fill="#1f2348"/><rect x="772" y="116" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="772" y="136" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="788" y="116" width="6" height="9" class="lit" fill="#ffd76a"/><rect x="804" y="156" width="6" height="9" class="lit" fill="#ffd76a"/><rect y="170" width="800" height="30" fill="#11131f"/><path d="M0 186h800" stroke="#ffc62b" stroke-width="3" stroke-dasharray="24 18"/><g class="bus"><rect width="120" height="46" y="132" rx="10" fill="#ffc62b"/><rect x="10" y="141" width="18" height="16" rx="3" fill="#bfe9ff"/><rect x="34" y="141" width="18" height="16" rx="3" fill="#bfe9ff"/><rect x="58" y="141" width="18" height="16" rx="3" fill="#bfe9ff"/><rect x="82" y="141" width="18" height="16" rx="3" fill="#bfe9ff"/><rect x="106" y="141" width="10" height="24" fill="#bfe9ff"/><circle cx="26" cy="178" r="10" fill="#000" stroke="#aaa" stroke-width="4"/><circle cx="94" cy="178" r="10" fill="#000" stroke="#aaa" stroke-width="4"/></g><text id="sign" x="400" y="118" text-anchor="middle"></text></svg>
 </header>
 <div class="panel">
 <input id="repo" placeholder="owner/repo or GitHub link" aria-label="Repository">
@@ -46,12 +102,39 @@ li small{display:block;color:var(--soft);font-weight:400}
 <p id="status" role="status"></p>
 <div id="bar" hidden><div id="fill"></div></div>
 <div id="extra" hidden>
+<h2>What if they’re away?</h2>
+<div id="people"></div>
+<p id="impact" role="status">Pick a teammate to see which files nobody else has touched.</p>
 <h2>Risk by folder</h2>
 <ul id="folders"></ul>
 <h2>Files</h2>
 <label><input type="checkbox" id="only"> Show only risky files</label>
 </div>
 <ul id="list"></ul>
+
+<h2>How it works</h2>
+<div class="cards">
+<div><h3>1. Paste your repo</h3><p>Type owner/repo or paste the GitHub link.</p></div>
+<div><h3>2. We read the commits</h3><p>Your browser asks GitHub who changed each file recently.</p></div>
+<div><h3>3. Spot the risks</h3><p>Red means only one person has touched it.</p></div>
+</div>
+
+<h2>Why it matters</h2>
+<p>A project’s bus factor is how many people would have to disappear before work gets stuck. Sharing knowledge through reviews and pair programming raises it.</p>
+
+<h2>Questions</h2>
+<details><summary>Do I need a token?</summary><p>No, not for public repos. You need one for private repos or after hitting GitHub’s hourly limit.</p></details>
+<details><summary>Is my code stored?</summary><p>This page saves nothing. It talks to GitHub straight from your browser.</p></details>
+<details><summary>Does it check the whole history?</summary><p>No, only the last 25 commits, skipping merges.</p></details>
+
+<h2>Doubts and help</h2>
+<div class="panel" style="border-radius:16px">
+<input id="doubt" placeholder="Ask about tokens, errors, red files..." aria-label="Your doubt">
+<button id="ask">Get answer</button>
+<p id="answer" role="status"></p>
+</div>
+
+<footer>Built by Jayanth with HTML, CSS and JavaScript</footer>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -71,11 +154,13 @@ async function check() {
     .replace(/^https?:\/\/github\.com\//, '')
     .split('/').slice(0, 2).join('/').replace(/\.git$/, '');
   $('list').textContent = '';
+  busSign(false, ''); // remove the previous sign
   $('bar').hidden = true;
   $('extra').hidden = true;
   if (!repo.includes('/')) { $('status').textContent = 'Type it like owner/repo.'; return; }
 
   $('go').disabled = true;
+  busSign(true, 'Checking ' + repo.split('/')[0] + '’s repo...');
   history.replaceState(null, '', '?repo=' + encodeURIComponent(repo));
   try {
     const commits = (await api(repo + '/commits?per_page=25'))
@@ -95,6 +180,7 @@ async function check() {
     show(files);
   } catch (e) {
     $('status').textContent = e.message;
+    busSign(false, '');
   }
   $('go').disabled = false;
 }
@@ -109,13 +195,22 @@ function show(files) {
   rows.sort((a, b) => (a.people.length > 1) - (b.people.length > 1) || b.changes - a.changes);
 
   const risky = rows.filter(r => r.people.length === 1).length;
-  if (!rows.length) { $('status').textContent = 'No file changes found.'; return; }
+  if (!rows.length) { $('status').textContent = 'No file changes found.'; busSign(false, ''); return; }
+
+  // who holds the most one-person files?
+  const solo = {};
+  rows.filter(r => r.people.length === 1)
+    .forEach(r => solo[r.people[0]] = (solo[r.people[0]] || 0) + 1);
+  const top = Object.entries(solo).sort((a, b) => b[1] - a[1])[0];
+  if (top) busSign(true, `Risk! Only ${top[0]} has touched ${top[1]} file(s)`, true);
+  else busSign(false, 'All clear!');
 
   $('status').textContent = `${risky} of ${rows.length} files were touched by only one person.`;
   $('bar').hidden = false;
   $('fill').style.width = (100 * risky / rows.length) + '%';
 
   showFolders(rows);
+  showPeople(rows);
   $('extra').hidden = false;
 
   for (const r of rows) {
@@ -125,6 +220,40 @@ function show(files) {
     info.textContent = `${r.changes} change(s) by ${r.people.join(', ')}`;
     li.append(r.name, info);
     $('list').append(li);
+  }
+}
+
+function busSign(stop, text, risk) {
+  document.querySelector('.bus').classList.toggle('stop', stop);
+  $('sign').textContent = text;
+  $('sign').classList.toggle('danger', !!risk);
+}
+
+function showPeople(rows) {
+  const names = [...new Set(rows.flatMap(r => r.people))];
+  $('people').textContent = '';
+  $('impact').textContent = 'Pick a teammate to see which files nobody else has touched.';
+  for (const name of names) {
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => {
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      for (const x of $('people').children) x.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', on);
+      let count = 0;
+      // the file cards are in the same order as rows
+      [...$('list').children].forEach((li, i) => {
+        const hit = rows[i].people.length === 1 && rows[i].people[0] === name;
+        if (hit) count++;
+        li.classList.toggle('hit', on && hit);
+        li.classList.toggle('dim', on && !hit);
+      });
+      $('impact').textContent = on
+        ? `If ${name} is away, ${count} of ${rows.length} files have nobody else who has touched them recently.`
+        : 'Pick a teammate to see which files nobody else has touched.';
+    };
+    $('people').append(b);
   }
 }
 
@@ -151,12 +280,74 @@ function showFolders(rows) {
 }
 
 $('go').onclick = check;
+// emptying the box clears the old result
+$('repo').oninput = () => {
+  if ($('repo').value.trim() || $('go').disabled) return;
+  busSign(false, '');
+  $('status').textContent = '';
+  $('list').textContent = '';
+  $('bar').hidden = $('extra').hidden = true;
+};
 $('repo').onkeydown = e => { if (e.key === 'Enter' && !$('go').disabled) check(); };
 $('only').onchange = e => $('list').classList.toggle('only', e.target.checked);
 
 // open a shared link such as ?repo=owner/name
 const shared = new URLSearchParams(location.search).get('repo');
 if (shared) { $('repo').value = shared; check(); }
+
+// background: new pattern on each check, moves as you scroll
+const shapes = [
+  "<path d='M0 40h60l40 40h80l30-40h30M0 130h90l30-30h120'/><circle cx='60' cy='40' r='8'/><circle cx='180' cy='80' r='8'/>",
+  "<circle cx='60' cy='60' r='30'/><circle cx='180' cy='110' r='18'/><path d='M90 60h60l30 32'/>",
+  "<path d='M20 20l60 60-60 60M100 20l60 60-60 60'/>",
+  "<path d='M0 80q30-50 60 0t60 0 60 0 60 0'/><circle cx='120' cy='30' r='8'/>"
+];
+const colours = ['#ffc62b', '#45c4ad', '#ff6d79', '#7aa8ff'];
+let turn = 0;
+function paint() {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><g fill='none' stroke='${colours[turn]}' stroke-opacity='.22' stroke-width='5'>${shapes[turn]}</g></svg>`;
+  document.body.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+$('go').addEventListener('click', () => { turn = (turn + 1) % shapes.length; paint(); });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('scroll', () => {
+    document.body.style.backgroundPosition = `${scrollY * 0.2}px ${-scrollY * 0.4}px`;
+  }, { passive: true });
+}
+
+// built-in help: [keywords, answer]
+const help = [
+  [['token','password','pat'], 'A token is optional for public repos. For a private repo, create a fine-grained token with Contents: Read-only. Never share it.'],
+  [['not found','404'], 'Check the spelling and use owner/repo. A private repo needs a token with access to it.'],
+  [['limit','403','429'], 'GitHub limits requests per hour. Wait an hour or add a token.'],
+  [['401','expired'], 'The token is wrong, expired or deleted. Create a new one.'],
+  [['red','green','colour','color'], 'Red means one author in the recent commits. Green means two or more.'],
+  [['bus factor','what is'], 'It is how many people would have to be away before work gets stuck.'],
+  [['private','safe','store','privacy'], 'This page saves nothing. Your browser talks to GitHub directly. A repo name appears in the page link.'],
+  [['commit','history','how many'], 'It reads the last 25 commits and skips merge commits.']
+];
+function answer() {
+  const q = $('doubt').value.toLowerCase();
+  const scored = help.map(([keys, a]) => [keys.filter(k => new RegExp('\\b' + k).test(q)).length, a])
+    .sort((x, y) => y[0] - x[0]);
+  $('answer').textContent = scored[0][0]
+    ? scored[0][1]
+    : 'I do not have an answer for that yet. Try words like token, limit, red or private, or open an issue on the GitHub repo.';
+}
+$('ask').onclick = answer;
+$('doubt').onkeydown = e => { if (e.key === 'Enter') answer(); };
+
+// building lights change colour on each check
+const lights = ['ffc62b', '5ef2d6', 'ff7ab6', '8fb4ff', 'a6ff6b'];
+let lit = 0;
+$('go').addEventListener('click', () => {
+  const next = (lit + 1) % lights.length;
+  document.documentElement.style.setProperty('--win', '#' + lights[next]); // header
+  const css = document.querySelector('style'); // side buildings
+  css.textContent = css.textContent.replaceAll(
+    `fill%3D%27%23${lights[lit]}%27`, `fill%3D%27%23${lights[next]}%27`);
+  lit = next;
+});
 </script>
 </body>
 </html>
